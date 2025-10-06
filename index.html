@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 18th Birthday!</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 2.5em;
+      color: #fff;
+      margin: 20px 0;
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff; }
+      to { text-shadow: 0 0 20px #ff4d6d; }
+    }
+    .countdown {
+      font-size: 3em;
+      margin: 10px;
+      color: #fff;
+      font-weight: bold;
+    }
+    button {
+      background: #ff4d6d;
+      border: none;
+      padding: 12px 25px;
+      margin-top: 20px;
+      border-radius: 25px;
+      color: #fff;
+      font-size: 1em;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    button:hover { transform: scale(1.1); }
+    .message {
+      display: none;
+      margin-top: 30px;
+      font-size: 1.5em;
+      color: #fff;
+      animation: fadeIn 2s;
+    }
+    @keyframes fadeIn {
+      from {opacity:0}
+      to {opacity:1}
+    }
+    .cat-static {
+      position: absolute;
+      width: 100px;
+      opacity: 0.9;
+    }
+    .cat-top-left { top: 10px; left: 10px; }
+    .cat-top-right { top: 10px; right: 10px; }
+    .cat-bottom-left { bottom: 10px; left: 10px; }
+    .cat-bottom-right { bottom: 10px; right: 10px; }
+    .cat-dynamic {
+      display: none;
+      width: 120px;
+      position: absolute;
+      bottom: 20%;
+      animation: bounce 2s infinite;
+    }
+    .cat-dynamic.left { left: 20%; }
+    .cat-dynamic.right { right: 20%; }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Happy 18th Birthday! 🎂</h1>
+  <div class="countdown" id="countdown"></div>
+  <div class="message" id="message">Selamat Ulang Tahun ke-18! Semoga harimu penuh kebaikan ✨</div>
+
+  <!-- Kucing statis -->
+  <img src="https://i.ibb.co/m5wr4z8/cat1.png" class="cat-static cat-top-left" />
+  <img src="https://i.ibb.co/m5wr4z8/cat1.png" class="cat-static cat-top-right" />
+  <img src="https://i.ibb.co/m5wr4z8/cat1.png" class="cat-static cat-bottom-left" />
+  <img src="https://i.ibb.co/m5wr4z8/cat1.png" class="cat-static cat-bottom-right" />
+
+  <!-- Kucing dinamis -->
+  <img src="https://i.ibb.co/7G7mjqb/catgif.gif" id="catLeft" class="cat-dynamic left" />
+  <img src="https://i.ibb.co/7G7mjqb/catgif.gif" id="catRight" class="cat-dynamic right" />
+
+  <audio id="song" src="https://www.computerhope.com/jargon/m/example.mp3"></audio>
+
+  <script>
+    const countdownEl = document.getElementById('countdown');
+    const messageEl = document.getElementById('message');
+    const song = document.getElementById('song');
+    const catLeft = document.getElementById('catLeft');
+    const catRight = document.getElementById('catRight');
+
+    let count = 3;
+    countdownEl.innerHTML = count;
+
+    const timer = setInterval(() => {
+      count--;
+      if (count > 0) {
+        countdownEl.innerHTML = count;
+      } else {
+        clearInterval(timer);
+        countdownEl.innerHTML = "🎉 Selamat! 🎉";
+        showMessage();
+      }
+    }, 1000);
+
+    function showMessage(){
+      messageEl.style.display = 'block';
+      song.play();
+      launchConfetti();
+      catLeft.style.display = 'block';
+      catRight.style.display = 'block';
+    }
+
+    function launchConfetti(){
+      const duration = 3 * 1000;
+      const animationEnd = Date.now() + duration;
+      const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+      function randomInRange(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      const interval = setInterval(function() {
+        const timeLeft = animationEnd - Date.now();
+
+        if (timeLeft <= 0) {
+          return clearInterval(interval);
+        }
+
+        const particleCount = 50 * (timeLeft / duration);
+        confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0, 1), y: Math.random() - 0.2 } }));
+      }, 250);
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</body>
+</html>
